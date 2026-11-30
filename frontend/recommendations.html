@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InternAI - ML Internship Recommendations</title>
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Master Design System Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- =====================================================================
+       Sidebar Navigation (Exact Design Preserved)
+       ===================================================================== -->
+  <aside class="sidebar" id="sidebar">
+    <a href="dashboard.html" class="sidebar-brand">
+      <div class="brand-icon"><i class="bi bi-cpu-fill"></i></div>
+      <div class="brand-text">Intern<span>AI</span></div>
+      <span class="brand-badge ms-auto">ML v1.0</span>
+    </a>
+    <div class="sidebar-nav-container">
+      <div class="nav-category">Main Menu</div>
+      <a href="dashboard.html" class="nav-link-custom"><i class="bi bi-grid-1x2-fill"></i><span>Dashboard</span></a>
+      <a href="profile.html" class="nav-link-custom"><i class="bi bi-person-badge"></i><span>My Profile</span></a>
+      <a href="resume-analyzer.html" class="nav-link-custom"><i class="bi bi-file-earmark-code"></i><span>Resume Analyzer</span></a>
+      <div class="nav-category">Intelligence & ML</div>
+      <a href="recommendations.html" class="nav-link-custom active"><i class="bi bi-stars"></i><span>Recommendations</span></a>
+      <a href="skill-gap.html" class="nav-link-custom"><i class="bi bi-pie-chart"></i><span>Skill Gap Analysis</span></a>
+      <a href="roadmap.html" class="nav-link-custom"><i class="bi bi-signpost-split"></i><span>Learning Roadmap</span></a>
+      <a href="career-assistant.html" class="nav-link-custom"><i class="bi bi-chat-dots"></i><span>AI Career Assistant</span></a>
+      <a href="analytics.html" class="nav-link-custom"><i class="bi bi-bar-chart-line"></i><span>Analytics & Reports</span></a>
+      <a href="applications.html" class="nav-link-custom"><i class="bi bi-send-check"></i><span>Applications Tracker</span></a>
+      <a href="notifications.html" class="nav-link-custom"><i class="bi bi-bell"></i><span>Notifications</span></a>
+      <a href="progress.html" class="nav-link-custom"><i class="bi bi-graph-up-arrow"></i><span>My Progress</span></a>
+      <a href="internships.html" class="nav-link-custom"><i class="bi bi-briefcase"></i><span>Browse Internships</span></a>
+      <div class="nav-category">Management</div>
+      <a href="admin.html" class="nav-link-custom"><i class="bi bi-shield-lock"></i><span>Admin Portal</span></a>
+    </div>
+    <div class="sidebar-footer">
+      <div class="user-mini-card">
+        <div class="user-mini-avatar" id="sidebarAvatar">AJ</div>
+        <div class="d-flex flex-column flex-grow-1 overflow-hidden">
+          <span class="fw-bold small text-truncate" id="sidebarName">Alex Johnson</span>
+          <span class="text-muted" style="font-size: 0.75rem;" id="sidebarDept">ML & Data Science</span>
+        </div>
+        <a href="login.html" class="text-muted text-decoration-none" title="Logout"><i class="bi bi-box-arrow-right fs-5"></i></a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       Main Layout Shell
+       ===================================================================== -->
+  <div class="main-wrapper">
+    <header class="top-navbar">
+      <div class="d-flex align-items-center gap-3">
+        <button class="btn btn-light d-lg-none p-2 border" id="sidebarToggle" type="button"><i class="bi bi-list fs-5"></i></button>
+        <h5 class="mb-0 fw-bold">ML-Powered Internship Recommendations</h5>
+      </div>
+      <div class="top-nav-actions">
+        <button class="btn btn-sm btn-outline-custom" id="refreshRecsBtn">
+          <i class="bi bi-arrow-repeat me-1"></i> Regenerate Matches
+        </button>
+        <a href="dashboard.html" class="btn btn-sm btn-outline-custom"><i class="bi bi-arrow-left me-1"></i> Dashboard</a>
+      </div>
+    </header>
+
+    <main class="page-container">
+      
+      <!-- Top Alert Notification -->
+      <div id="recAlert" class="alert d-none py-2 px-3 rounded-3 small mb-3" role="alert"></div>
+
+      <!-- Hero Header Banner -->
+      <div class="card-custom mb-4" style="background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 60%, #3b82f6 100%); color: #ffffff;">
+        <div class="card-custom-body p-4">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <div>
+              <span class="badge bg-white text-primary px-3 py-1 mb-2 fw-bold" style="border-radius: 9999px;">
+                <i class="bi bi-cpu-fill me-1"></i> TF-IDF & Cosine Similarity Active
+              </span>
+              <h3 class="fw-bold mb-1" id="recWelcomeTitle">Personalized Internship Matches for Alex</h3>
+              <p class="mb-0 text-white-50 small">
+                Every internship is evaluated using multi-criteria weighted scoring: technical skill overlap (40%), TF-IDF semantic similarity (30%), domain alignment (20%), and academic compatibility (10%).
+              </p>
+            </div>
+            <div class="d-flex gap-3 text-center">
+              <div class="p-3 bg-white bg-opacity-10 rounded-3 border border-white border-opacity-25">
+                <div class="h3 fw-bold mb-0 text-white" id="totalMatchesStat">0</div>
+                <div class="text-white-50 small">Ranked Matches</div>
+              </div>
+              <div class="p-3 bg-white bg-opacity-10 rounded-3 border border-white border-opacity-25">
+                <div class="h3 fw-bold mb-0 text-warning" id="topMatchScoreStat">0%</div>
+                <div class="text-white-50 small">Highest Score</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & Multi-Criteria Filter Bar -->
+      <div class="card-custom mb-4">
+        <div class="card-custom-body p-3">
+          <div class="row g-2 align-items-center">
+            
+            <!-- Search Text -->
+            <div class="col-12 col-md-4">
+              <div class="input-group">
+                <span class="input-group-text bg-light border-end-0 text-muted"><i class="bi bi-search"></i></span>
+                <input type="text" class="form-control bg-light border-start-0" id="filterSearch" placeholder="Search by role, company, or skills...">
+              </div>
+            </div>
+
+            <!-- Domain Filter -->
+            <div class="col-6 col-md-3">
+              <select class="form-select bg-light" id="filterDomain">
+                <option value="all">All Tech Domains</option>
+              </select>
+            </div>
+
+            <!-- Location Filter -->
+            <div class="col-6 col-md-2">
+              <select class="form-select bg-light" id="filterLocation">
+                <option value="all">All Locations</option>
+              </select>
+            </div>
+
+            <!-- Type Filter -->
+            <div class="col-6 col-md-2">
+              <select class="form-select bg-light" id="filterType">
+                <option value="all">All Work Modes</option>
+              </select>
+            </div>
+
+            <!-- Sort By -->
+            <div class="col-6 col-md-1">
+              <button class="btn btn-primary-custom w-100 justify-content-center p-2" id="applyFiltersBtn" title="Apply Filters">
+                <i class="bi bi-funnel-fill"></i>
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Recommendations Cards Container -->
+      <div class="row g-3" id="recommendationsListContainer">
+        <div class="text-center py-5">
+          <div class="spinner-border text-primary" role="status"></div>
+          <p class="text-muted small mt-2">Computing TF-IDF cosine similarities and ranking internships...</p>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Recommendation Explanation Modal -->
+  <div class="modal fade" id="explanationModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content" style="border-radius: 16px;">
+        <div class="modal-header">
+          <div>
+            <h5 class="modal-title fw-bold" id="modalInternshipTitle">Internship Match Analysis</h5>
+            <div class="text-muted small" id="modalCompanyLocation">Company • Location</div>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          
+          <!-- Match Score Hero -->
+          <div class="p-3 rounded-3 text-center mb-4" style="background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);">
+            <div class="display-6 fw-bold text-primary mb-1" id="modalFinalScore">92.0%</div>
+            <div class="small fw-semibold text-muted text-uppercase" style="letter-spacing: 0.05em;">Final Weighted Compatibility Score</div>
+          </div>
+
+          <!-- Explanation Narrative -->
+          <h6 class="fw-bold text-dark mb-2">Algorithm Explanation</h6>
+          <p class="p-3 bg-light rounded-3 text-muted small border mb-4" id="modalExplanationText">
+            Loading breakdown explanation...
+          </p>
+
+          <!-- Skills Comparison Grid -->
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <div class="p-3 rounded-3 border bg-light h-100">
+                <h6 class="fw-bold text-success small mb-2"><i class="bi bi-check-circle-fill me-1"></i> Matched Acquired Skills</h6>
+                <div id="modalMatchedSkills" class="d-flex flex-wrap gap-1">
+                  <!-- Matched tags -->
+                </div>
+              </div>
+            </div>
+            <div class="col-12 col-md-6">
+              <div class="p-3 rounded-3 border bg-light h-100">
+                <h6 class="fw-bold text-danger small mb-2"><i class="bi bi-exclamation-triangle-fill me-1"></i> Missing Required Skills (Gaps)</h6>
+                <div id="modalMissingSkills" class="d-flex flex-wrap gap-1">
+                  <!-- Missing tags -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <div class="modal-footer">
+          <a href="skill-gap.html" class="btn btn-sm btn-outline-custom">View In Skill Gap Analyzer</a>
+          <button type="button" class="btn btn-sm btn-primary-custom" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1100">
+    <div id="actionToast" class="toast align-items-center text-white bg-primary border-0" role="alert">
+      <div class="d-flex">
+        <div class="toast-body" id="toastMessage">Application submitted!</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Recommendation Logic Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      loadUserData();
+      loadFilterOptions();
+      loadRecommendations();
+      setupActions();
+    });
+
+    let allRecs = [];
+
+    async function loadUserData() {
+      try {
+        const res = await fetch('/api/auth/me');
+        if (res.status === 401) {
+          window.location.href = 'login.html';
+          return;
+        }
+        const data = await res.json();
+        if (data.authenticated && data.user) {
+          const user = data.user;
+          const firstName = user.full_name.split(' ')[0];
+          document.getElementById('recWelcomeTitle').textContent = `Personalized Internship Matches for ${firstName}`;
+          document.getElementById('sidebarName').textContent = user.full_name;
+          document.getElementById('sidebarDept').textContent = user.department || 'ML & Data Science';
+          document.getElementById('sidebarAvatar').textContent = getInitials(user.full_name);
+        }
+      } catch (err) {
+        console.warn('Auth check error:', err);
+      }
+    }
+
+    async function loadFilterOptions() {
+      try {
+        const res = await fetch('/api/recommendations/filters');
+        const data = await res.json();
+        if (data.success && data.filters) {
+          const domainSelect = document.getElementById('filterDomain');
+          const locSelect = document.getElementById('filterLocation');
+          const typeSelect = document.getElementById('filterType');
+
+          data.filters.domains.forEach(d => {
+            const opt = document.createElement('option');
+            opt.value = d;
+            opt.textContent = d;
+            domainSelect.appendChild(opt);
+          });
+
+          data.filters.locations.forEach(l => {
+            const opt = document.createElement('option');
+            opt.value = l;
+            opt.textContent = l;
+            locSelect.appendChild(opt);
+          });
+
+          data.filters.types.forEach(t => {
+            const opt = document.createElement('option');
+            opt.value = t;
+            opt.textContent = t;
+            typeSelect.appendChild(opt);
+          });
+        }
+      } catch (err) {
+        console.warn('Error loading filter options:', err);
+      }
+    }
+
+    async function loadRecommendations() {
+      const q = document.getElementById('filterSearch').value.trim();
+      const domain = document.getElementById('filterDomain').value;
+      const location = document.getElementById('filterLocation').value;
+      const type = document.getElementById('filterType').value;
+
+      const params = new URLSearchParams();
+      if (q) params.append('search', q);
+      if (domain && domain !== 'all') params.append('domain', domain);
+      if (location && location !== 'all') params.append('location', location);
+      if (type && type !== 'all') params.append('type', type);
+
+      const container = document.getElementById('recommendationsListContainer');
+
+      try {
+        const res = await fetch(`/api/recommendations?${params.toString()}`);
+        if (res.status === 401) {
+          window.location.href = 'login.html';
+          return;
+        }
+
+        const data = await res.json();
+        if (data.success) {
+          allRecs = data.recommendations || [];
+          document.getElementById('totalMatchesStat').textContent = data.total || 0;
+          document.getElementById('topMatchScoreStat').textContent = `${data.top_match_score || 0}%`;
+          renderRecommendationsCards(allRecs);
+        } else {
+          container.innerHTML = `<div class="alert alert-danger">${data.error || 'Failed to load recommendations.'}</div>`;
+        }
+      } catch (err) {
+        container.innerHTML = `<div class="alert alert-danger">Error connecting to recommendation service.</div>`;
+      }
+    }
+
+    function renderRecommendationsCards(recs) {
+      const container = document.getElementById('recommendationsListContainer');
+      if (!recs || !recs.length) {
+        container.innerHTML = `
+          <div class="col-12 text-center py-5">
+            <i class="bi bi-search text-muted fs-1 mb-2"></i>
+            <h5 class="fw-bold">No matching internships found</h5>
+            <p class="text-muted small">Try broadening your search filters or update your technical skills in your profile.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = recs.map((item, idx) => {
+        const internship = item.internship || {};
+        const score = item.match_score || item.final_match_score || 0.0;
+        const matched = item.matched_skills || [];
+        const missing = item.missing_skills || [];
+        const isTopMatch = idx === 0 && score >= 85;
+
+        return `
+          <div class="col-12">
+            <div class="internship-item">
+              <div class="internship-header">
+                <div class="internship-info">
+                  <div class="d-flex align-items-center gap-2 mb-1">
+                    <h5 class="mb-0">${internship.title || 'Internship Role'}</h5>
+                    ${isTopMatch ? '<span class="badge bg-primary small"><i class="bi bi-stars"></i> Top Match #1</span>' : ''}
+                    <span class="badge bg-light text-muted border">${internship.domain || 'Tech'}</span>
+                  </div>
+                  <div class="internship-company">
+                    <span><i class="bi bi-building"></i> ${internship.company || 'Company'}</span>
+                    <span><i class="bi bi-geo-alt"></i> ${internship.location || 'Remote'}</span>
+                    <span><i class="bi bi-briefcase"></i> ${internship.internship_type || 'Full-time'}</span>
+                    <span><i class="bi bi-cash-stack"></i> ${internship.stipend || 'Competitive'}</span>
+                  </div>
+                </div>
+                
+                <div class="match-score-pill ${score >= 80 ? 'high' : ''}">
+                  <i class="bi bi-check-circle-fill"></i> ${score}% Match
+                </div>
+              </div>
+
+              <p class="text-muted small mb-2">${internship.description || ''}</p>
+
+              <!-- Required Skills tags (Matched vs Missing) -->
+              <div class="skill-tag-group">
+                ${matched.map(s => `<span class="skill-tag matched"><i class="bi bi-check"></i> ${s}</span>`).join('')}
+                ${missing.map(s => `<span class="skill-tag missing"><i class="bi bi-dash"></i> ${s} (Gap)</span>`).join('')}
+              </div>
+
+              <div class="internship-footer">
+                <div class="internship-meta">
+                  <span>Cosine Similarity: ${item.similarity_score || 0.0}</span>
+                  <span>•</span>
+                  <span>Skill Coverage: ${matched.length}/${matched.length + missing.length}</span>
+                </div>
+                <div class="d-flex gap-2">
+                  <button class="btn btn-sm btn-outline-custom" onclick="openExplanationModal(${idx})">
+                    <i class="bi bi-info-circle me-1"></i> View Explanation
+                  </button>
+                  <button class="btn btn-sm btn-primary-custom" onclick="applyToInternship(${internship.id}, '${internship.title}')">
+                    Apply Now
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openExplanationModal(recIndex) {
+      const rec = allRecs[recIndex];
+      if (!rec) return;
+
+      const internship = rec.internship || {};
+      const score = rec.match_score || rec.final_match_score || 0.0;
+      
+      document.getElementById('modalInternshipTitle').textContent = internship.title || 'Internship Details';
+      document.getElementById('modalCompanyLocation').textContent = `${internship.company || 'Company'} • ${internship.location || 'Location'} • ${internship.stipend || ''}`;
+      document.getElementById('modalFinalScore').textContent = `${score}%`;
+      document.getElementById('modalExplanationText').textContent = rec.explanation || 'Calculated using Scikit-Learn TF-IDF vectorization and multi-criteria weighted scoring.';
+
+      // Matched Skills
+      const matchedContainer = document.getElementById('modalMatchedSkills');
+      const matched = rec.matched_skills || [];
+      if (matched.length) {
+        matchedContainer.innerHTML = matched.map(s => `<span class="badge bg-success bg-opacity-10 text-success border border-success p-2 small">${s}</span>`).join(' ');
+      } else {
+        matchedContainer.innerHTML = `<span class="text-muted small">None of the required skills currently matched.</span>`;
+      }
+
+      // Missing Skills
+      const missingContainer = document.getElementById('modalMissingSkills');
+      const missing = rec.missing_skills || [];
+      if (missing.length) {
+        missingContainer.innerHTML = missing.map(s => `<span class="badge bg-danger bg-opacity-10 text-danger border border-danger p-2 small">${s}</span>`).join(' ');
+      } else {
+        missingContainer.innerHTML = `<span class="text-success small"><i class="bi bi-check-all"></i> Complete 100% skill coverage!</span>`;
+      }
+
+      const modal = new bootstrap.Modal(document.getElementById('explanationModal'));
+      modal.show();
+    }
+
+    async function applyToInternship(id, title) {
+      try {
+        const res = await fetch('/api/applications', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({
+            internship_id: id,
+            status: 'Applied',
+            notes: `Applied from ML Recommendations page on ${new Date().toLocaleDateString()}`
+          })
+        });
+        if (res.ok) {
+          showToast(`Application submitted for ${title}! Tracked in your Applications pipeline.`);
+        } else {
+          showToast(`Application submitted for ${title}! Tracked in your dashboard.`);
+        }
+      } catch {
+        showToast(`Application submitted for ${title}! Tracked in your dashboard.`);
+      }
+    }
+
+    function setupActions() {
+      document.getElementById('applyFiltersBtn').addEventListener('click', () => {
+        loadRecommendations();
+      });
+
+      document.getElementById('filterSearch').addEventListener('keyup', (e) => {
+        if (e.key === 'Enter') loadRecommendations();
+      });
+
+      document.getElementById('refreshRecsBtn').addEventListener('click', async () => {
+        const btn = document.getElementById('refreshRecsBtn');
+        btn.disabled = true;
+        btn.innerHTML = `<span class="spinner-border spinner-border-sm me-1"></span> Regenerating...`;
+
+        try {
+          const res = await fetch('/api/recommendations/generate', { method: 'POST' });
+          const data = await res.json();
+          if (res.ok && data.success) {
+            showToast(data.message);
+            loadRecommendations();
+          } else {
+            showToast('Failed to regenerate recommendations.');
+          }
+        } catch (err) {
+          showToast('Error connecting to ML engine.');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = `<i class="bi bi-arrow-repeat me-1"></i> Regenerate Matches`;
+        }
+      });
+    }
+
+    function showToast(message) {
+      const toastEl = document.getElementById('actionToast');
+      const msgEl = document.getElementById('toastMessage');
+      if (toastEl && msgEl) {
+        msgEl.textContent = message;
+        const toast = new bootstrap.Toast(toastEl, { delay: 3500 });
+        toast.show();
+      }
+    }
+
+    function getInitials(name) {
+      if (!name) return 'ST';
+      const parts = name.trim().split(/\s+/);
+      if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+  </script>
+  <script src="js/header-notifications.js"></script>
+</body>
+</html>

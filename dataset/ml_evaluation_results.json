@@ -1,0 +1,158 @@
+{
+  "model_name": "InternAI Hybrid Content-Based Recommendation Engine",
+  "algorithms": [
+    "TF-IDF Vectorization (Scikit-Learn)",
+    "Cosine Similarity Kernel",
+    "Exact Technical Skill Overlap Weighting",
+    "Semantic Domain Compatibility Categorization",
+    "Academic Department Compatibility"
+  ],
+  "dataset_audit": {
+    "total_records": 14,
+    "null_counts": {
+      "title": 0,
+      "company": 0,
+      "domain": 0,
+      "required_skills": 0,
+      "description": 0
+    },
+    "duplicate_records": 0,
+    "average_skills_per_internship": 6.5,
+    "dataset_health": "100% Valid"
+  },
+  "metrics": {
+    "Mean_Reciprocal_Rank_MRR": 1.0,
+    "Precision@1": 1.0,
+    "Precision@3": 0.7333,
+    "Precision@5": 0.48,
+    "Recall@1": 0.4333,
+    "Recall@3": 0.9333,
+    "Recall@5": 1.0,
+    "F1_Score@1": 0.6046,
+    "F1_Score@3": 0.8213,
+    "F1_Score@5": 0.6486
+  },
+  "test_case_evaluations": [
+    {
+      "student": "AI / ML Specialist Student",
+      "top_3_recommendations": [
+        {
+          "title": "Machine Learning Intern",
+          "score": 65.2,
+          "similarity": 0.5294,
+          "is_ground_truth": true
+        },
+        {
+          "title": "AI & NLP Research Intern",
+          "score": 51.3,
+          "similarity": 0.2875,
+          "is_ground_truth": true
+        },
+        {
+          "title": "Data Science & Analytics Intern",
+          "score": 48.7,
+          "similarity": 0.1999,
+          "is_ground_truth": false
+        }
+      ]
+    },
+    {
+      "student": "Full Stack Web Developer Student",
+      "top_3_recommendations": [
+        {
+          "title": "Full Stack Web Developer Intern",
+          "score": 71.0,
+          "similarity": 0.5325,
+          "is_ground_truth": true
+        },
+        {
+          "title": "Frontend Engineer Intern",
+          "score": 57.5,
+          "similarity": 0.2979,
+          "is_ground_truth": true
+        },
+        {
+          "title": "React.js Frontend Developer Intern",
+          "score": 51.4,
+          "similarity": 0.2845,
+          "is_ground_truth": true
+        }
+      ]
+    },
+    {
+      "student": "Data Analytics & BI Student",
+      "top_3_recommendations": [
+        {
+          "title": "Data Analytics & BI Intern",
+          "score": 73.1,
+          "similarity": 0.4381,
+          "is_ground_truth": true
+        },
+        {
+          "title": "Data Science & Analytics Intern",
+          "score": 65.2,
+          "similarity": 0.3965,
+          "is_ground_truth": true
+        },
+        {
+          "title": "Machine Learning Intern",
+          "score": 43.5,
+          "similarity": 0.1161,
+          "is_ground_truth": false
+        }
+      ]
+    },
+    {
+      "student": "DevOps & Cloud Engineer Student",
+      "top_3_recommendations": [
+        {
+          "title": "Cloud & DevOps Intern",
+          "score": 68.1,
+          "similarity": 0.5948,
+          "is_ground_truth": true
+        },
+        {
+          "title": "Python Backend Developer Intern",
+          "score": 41.8,
+          "similarity": 0.0971,
+          "is_ground_truth": true
+        },
+        {
+          "title": "Cybersecurity Analyst Intern",
+          "score": 37.6,
+          "similarity": 0.0538,
+          "is_ground_truth": false
+        }
+      ]
+    },
+    {
+      "student": "Java Enterprise Student",
+      "top_3_recommendations": [
+        {
+          "title": "Java Enterprise Developer Intern",
+          "score": 81.2,
+          "similarity": 0.7068,
+          "is_ground_truth": true
+        },
+        {
+          "title": "Android App Developer Intern",
+          "score": 43.7,
+          "similarity": 0.1229,
+          "is_ground_truth": true
+        },
+        {
+          "title": "Python Backend Developer Intern",
+          "score": 33.8,
+          "similarity": 0.0782,
+          "is_ground_truth": false
+        }
+      ]
+    }
+  ],
+  "limitations_and_future_improvements": [
+    "Current model is content-based (TF-IDF + Cosine); does not yet incorporate collaborative student feedback or click logs.",
+    "Cold-start student profiles without verified skills rely on academic department and career interest.",
+    "Future improvement: Implement neural embedding models (e.g., Sentence-Transformers) for deeper semantic representations of job descriptions.",
+    "Future improvement: Implement Learn-to-Rank (LambdaMART) once historical student application acceptance labels accumulate."
+  ]
+}

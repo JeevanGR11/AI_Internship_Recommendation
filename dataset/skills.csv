@@ -1,0 +1,51 @@
+skill_id,skill_name,category
+1,Python,Programming Language
+2,JavaScript,Programming Language
+3,TypeScript,Programming Language
+4,Java,Programming Language
+5,C++,Programming Language
+6,C#,Programming Language
+7,PHP,Programming Language
+8,Ruby,Programming Language
+9,Go,Programming Language
+10,Rust,Programming Language
+11,HTML5,Web Development
+12,CSS3,Web Development
+13,React,Frontend Framework
+14,Angular,Frontend Framework
+15,Vue.js,Frontend Framework
+16,Next.js,Frontend Framework
+17,Bootstrap,Frontend Framework
+18,Tailwind CSS,Frontend Framework
+19,Node.js,Backend Framework
+20,Express.js,Backend Framework
+21,Django,Backend Framework
+22,Flask,Backend Framework
+23,FastAPI,Backend Framework
+24,Spring Boot,Backend Framework
+25,ASP.NET,Backend Framework
+26,SQL,Database
+27,MySQL,Database
+28,PostgreSQL,Database
+29,MongoDB,Database
+30,Redis,Database
+31,SQLite,Database
+32,Machine Learning,Data Science & AI
+33,Deep Learning,Data Science & AI
+34,TensorFlow,Data Science & AI
+35,PyTorch,Data Science & AI
+36,Scikit-Learn,Data Science & AI
+37,Pandas,Data Science & AI
+38,NumPy,Data Science & AI
+39,Natural Language Processing,Data Science & AI
+40,Computer Vision,Data Science & AI
+41,Git,DevOps & Tools
+42,GitHub,DevOps & Tools
+43,Docker,DevOps & Tools
+44,Kubernetes,DevOps & Tools
+45,AWS,Cloud Computing
+46,Google Cloud Platform,Cloud Computing
+47,Microsoft Azure,Cloud Computing
+48,REST API,Web Architecture
+49,GraphQL,Web Architecture
+50,Linux,Operating System

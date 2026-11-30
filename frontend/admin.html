@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InternAI - Administrator Control Center</title>
+  
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <!-- Core Design CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  
+  <style>
+    .admin-badge {
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-weight: 700;
+      font-size: 0.72rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 9999px;
+      letter-spacing: 0.05em;
+      border: 1px solid #bfdbfe;
+    }
+    .status-badge-active {
+      background: #dcfce7;
+      color: #15803d;
+      font-weight: 600;
+      font-size: 0.78rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+    }
+    .status-badge-inactive {
+      background: #fee2e2;
+      color: #b91c1c;
+      font-weight: 600;
+      font-size: 0.78rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+    }
+    .activity-timeline {
+      position: relative;
+      padding-left: 28px;
+    }
+    .activity-timeline::before {
+      content: '';
+      position: absolute;
+      left: 11px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: #e2e8f0;
+    }
+    .activity-item {
+      position: relative;
+      margin-bottom: 1.5rem;
+    }
+    .activity-dot {
+      position: absolute;
+      left: -28px;
+      top: 2px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    .chart-container-card {
+      position: relative;
+      min-height: 260px;
+    }
+    .skill-tag-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      background: #f1f5f9;
+      color: #334155;
+      margin: 2px;
+      border: 1px solid #e2e8f0;
+    }
+    .skill-tag-req {
+      background: #eff6ff;
+      color: #1e40af;
+      border-color: #bfdbfe;
+    }
+    .skill-tag-pref {
+      background: #fdf4ff;
+      color: #86198f;
+      border-color: #f5d0fe;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       Sidebar Navigation
+       ===================================================================== -->
+  <aside class="sidebar" id="sidebar">
+    <a href="admin.html" class="sidebar-brand">
+      <div class="brand-icon" style="background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);">
+        <i class="bi bi-shield-lock-fill"></i>
+      </div>
+      <div class="d-flex flex-column">
+        <div class="brand-text">Intern<span>AI</span></div>
+      </div>
+      <span class="admin-badge ms-auto">ADMIN</span>
+    </a>
+
+    <div class="sidebar-nav-container">
+      <div class="nav-category">Administrative Controls</div>
+      <a href="#overview-section" class="nav-link-custom active" id="nav-dash" onclick="showAdminSection('overview')">
+        <i class="bi bi-speedometer2"></i>
+        <span>Overview & Analytics</span>
+      </a>
+      <a href="#internships-section" class="nav-link-custom" id="nav-internships" onclick="showAdminSection('internships')">
+        <i class="bi bi-briefcase-fill"></i>
+        <span>Manage Internships</span>
+      </a>
+      <a href="#students-section" class="nav-link-custom" id="nav-students" onclick="showAdminSection('students')">
+        <i class="bi bi-people-fill"></i>
+        <span>Student Accounts</span>
+      </a>
+      <a href="#skills-section" class="nav-link-custom" id="nav-skills" onclick="showAdminSection('skills')">
+        <i class="bi bi-tags-fill"></i>
+        <span>Skills Catalog</span>
+      </a>
+      <a href="analytics.html" class="nav-link-custom">
+        <i class="bi bi-bar-chart-line-fill"></i>
+        <span>Analytics & Reports</span>
+      </a>
+      <a href="#activity-section" class="nav-link-custom" id="nav-activity" onclick="showAdminSection('activity')">
+        <i class="bi bi-clock-history"></i>
+        <span>Platform Activity</span>
+      </a>
+      <a href="#announcements-section" class="nav-link-custom" id="nav-announcements" onclick="showAdminSection('announcements')">
+        <i class="bi bi-megaphone-fill"></i>
+        <span>Announcements</span>
+      </a>
+
+      <div class="nav-category">Switch Portal</div>
+      <a href="career-assistant.html" class="nav-link-custom">
+        <i class="bi bi-chat-dots"></i>
+        <span>AI Career Assistant</span>
+      </a>
+      <a href="dashboard.html" class="nav-link-custom">
+        <i class="bi bi-person-badge"></i>
+        <span>Student Dashboard</span>
+      </a>
+      <a href="recommendations.html" class="nav-link-custom">
+        <i class="bi bi-stars"></i>
+        <span>Recommendations</span>
+      </a>
+      <a href="skill-gap.html" class="nav-link-custom">
+        <i class="bi bi-pie-chart"></i>
+        <span>Skill Gap Analysis</span>
+      </a>
+      <a href="roadmap.html" class="nav-link-custom">
+        <i class="bi bi-signpost-split"></i>
+        <span>Learning Roadmap</span>
+      </a>
+      <a href="applications.html" class="nav-link-custom">
+        <i class="bi bi-send-check"></i>
+        <span>Applications Tracker</span>
+      </a>
+      <a href="notifications.html" class="nav-link-custom">
+        <i class="bi bi-bell"></i>
+        <span>Notifications</span>
+      </a>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="user-mini-card">
+        <div class="user-mini-avatar" id="adminAvatar" style="background: #1d4ed8; color: white;">AD</div>
+        <div class="d-flex flex-column flex-grow-1 overflow-hidden">
+          <span class="fw-bold small text-truncate" id="adminName">Administrator</span>
+          <span class="text-muted" style="font-size: 0.75rem;" id="adminRole">Admin Authority</span>
+        </div>
+        <a href="javascript:void(0)" onclick="handleLogout()" class="text-muted text-decoration-none" title="Logout">
+          <i class="bi bi-box-arrow-right fs-5"></i>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       Main Content Wrapper
+       ===================================================================== -->
+  <div class="main-wrapper">
+    <!-- Top Navbar -->
+    <header class="top-navbar">
+      <div class="d-flex align-items-center gap-3">
+        <button class="btn btn-light d-lg-none p-2 border" id="sidebarToggle" type="button">
+          <i class="bi bi-list fs-5"></i>
+        </button>
+        <div>
+          <h5 class="mb-0 fw-bold" id="pageTitle">Admin Control Center</h5>
+          <span class="text-muted small">System monitoring, internship listings, and student management</span>
+        </div>
+      </div>
+      <div class="top-nav-actions">
+        <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 rounded-pill d-none d-sm-inline-flex align-items-center gap-2">
+          <span class="spinner-grow spinner-grow-sm text-success" style="width: 8px; height: 8px;"></span>
+          ML Backend Online
+        </span>
+        <a href="dashboard.html" class="btn btn-sm btn-outline-custom">
+          <i class="bi bi-box-arrow-up-right me-1"></i> Student View
+        </a>
+        <button class="btn btn-sm btn-primary-custom" onclick="openAddInternshipModal()">
+          <i class="bi bi-plus-lg me-1"></i> Post Internship
+        </button>
+      </div>
+    </header>
+
+    <!-- Page Body -->
+    <main class="page-container">
+
+      <!-- ===============================================================
+           SECTION 1: OVERVIEW & ANALYTICS DASHBOARD
+           =============================================================== -->
+      <div id="section-overview" class="admin-section">
+        
+        <!-- Key Metrics Cards Row -->
+        <div class="row g-3 mb-4">
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card">
+              <div class="stat-header">
+                <div class="stat-icon-wrapper icon-blue"><i class="bi bi-people-fill"></i></div>
+                <span class="stat-badge badge-neutral">Students</span>
+              </div>
+              <div class="stat-value" id="stat-total-students">0</div>
+              <div class="stat-label">Registered Students</div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card">
+              <div class="stat-header">
+                <div class="stat-icon-wrapper icon-green"><i class="bi bi-briefcase-fill"></i></div>
+                <span class="stat-badge badge-positive">Active</span>
+              </div>
+              <div class="stat-value" id="stat-active-internships">0</div>
+              <div class="stat-label">Active Internships</div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card">
+              <div class="stat-header">
+                <div class="stat-icon-wrapper icon-purple"><i class="bi bi-stars"></i></div>
+                <span class="stat-badge badge-positive">TF-IDF & Cosine</span>
+              </div>
+              <div class="stat-value" id="stat-total-recommendations">0</div>
+              <div class="stat-label">Recommendations Run</div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card">
+              <div class="stat-header">
+                <div class="stat-icon-wrapper icon-amber"><i class="bi bi-pie-chart-fill"></i></div>
+                <span class="stat-badge" style="background:#fef3c7; color:#d97706;">Gap Analyzer</span>
+              </div>
+              <div class="stat-value" id="stat-total-skill-gaps">0</div>
+              <div class="stat-label">Skill Gap Evaluations</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Secondary Metrics Row -->
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-md-4 col-xl">
+            <div class="p-3 bg-white rounded-3 border">
+              <div class="text-muted small">Total Internships</div>
+              <div class="fs-4 fw-bold text-dark mt-1" id="stat-total-internships">0</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-xl">
+            <div class="p-3 bg-white rounded-3 border">
+              <div class="text-muted small">Expired / Inactive</div>
+              <div class="fs-4 fw-bold text-secondary mt-1" id="stat-expired-internships">0</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-xl">
+            <div class="p-3 bg-white rounded-3 border">
+              <div class="text-muted small">AI Roadmaps</div>
+              <div class="fs-4 fw-bold text-primary mt-1" id="stat-total-roadmaps">0</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-6 col-xl">
+            <div class="p-3 bg-white rounded-3 border">
+              <div class="text-muted small">Skills Catalog</div>
+              <div class="fs-4 fw-bold text-success mt-1" id="stat-total-skills">0</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-6 col-xl">
+            <div class="p-3 bg-white rounded-3 border">
+              <div class="text-muted small">Student Applications</div>
+              <div class="fs-4 fw-bold mt-1" id="stat-total-applications" style="color: #4f46e5;">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Analytics Charts (Chart.js) -->
+        <div class="row g-4 mb-4">
+          <!-- Chart 1: Internship Domain Distribution -->
+          <div class="col-12 col-lg-6">
+            <div class="card-custom h-100">
+              <div class="card-custom-header">
+                <div>
+                  <h6 class="mb-0 fw-bold">Internship Domain Distribution</h6>
+                  <span class="text-muted small">Opportunities grouped by technical industry specialization</span>
+                </div>
+              </div>
+              <div class="card-custom-body">
+                <div class="chart-container-card d-flex align-items-center justify-content-center">
+                  <canvas id="domainDistributionChart" height="240"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chart 2: Work Mode Distribution -->
+          <div class="col-12 col-lg-6">
+            <div class="card-custom h-100">
+              <div class="card-custom-header">
+                <div>
+                  <h6 class="mb-0 fw-bold">Work Mode Distribution</h6>
+                  <span class="text-muted small">Remote, Hybrid, and On-site internship offerings</span>
+                </div>
+              </div>
+              <div class="card-custom-body">
+                <div class="chart-container-card d-flex align-items-center justify-content-center">
+                  <canvas id="workModeChart" height="240"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chart 3: Top In-Demand Skills -->
+          <div class="col-12 col-lg-6">
+            <div class="card-custom h-100">
+              <div class="card-custom-header">
+                <div>
+                  <h6 class="mb-0 fw-bold">Top In-Demand Technical Skills</h6>
+                  <span class="text-muted small">Skills most frequently demanded across active internship postings</span>
+                </div>
+              </div>
+              <div class="card-custom-body">
+                <div class="chart-container-card">
+                  <canvas id="topSkillsChart" height="240"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chart 4: Student Registration Trends -->
+          <div class="col-12 col-lg-6">
+            <div class="card-custom h-100">
+              <div class="card-custom-header">
+                <div>
+                  <h6 class="mb-0 fw-bold">Student Registration Trends</h6>
+                  <span class="text-muted small">Cumulative student cohort growth over time</span>
+                </div>
+              </div>
+              <div class="card-custom-body">
+                <div class="chart-container-card">
+                  <canvas id="registrationTrendChart" height="240"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ===============================================================
+           SECTION 2: MANAGE INTERNSHIPS (CRUD)
+           =============================================================== -->
+      <div id="section-internships" class="admin-section d-none">
+        <div class="card-custom">
+          <div class="card-custom-header flex-wrap gap-2">
+            <div>
+              <h5 class="mb-0 fw-bold">Internship Listings Management</h5>
+              <span class="text-muted small">Create, inspect, update, filter, or withdraw platform internship postings</span>
+            </div>
+            <button class="btn btn-sm btn-primary-custom" onclick="openAddInternshipModal()">
+              <i class="bi bi-plus-circle me-1"></i> Add New Internship
+            </button>
+          </div>
+
+          <!-- Filter & Search Controls -->
+          <div class="p-3 bg-light border-bottom">
+            <div class="row g-2">
+              <div class="col-12 col-md-4">
+                <div class="input-group">
+                  <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
+                  <input type="text" id="internshipSearchInput" class="form-control" placeholder="Search by role, company, or keyword...">
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <select id="internshipDomainFilter" class="form-select">
+                  <option value="">All Domains</option>
+                  <option value="Machine Learning">Machine Learning</option>
+                  <option value="Data Science">Data Science</option>
+                  <option value="Web Development">Web Development</option>
+                  <option value="Cloud Computing">Cloud Computing</option>
+                  <option value="Cybersecurity">Cybersecurity</option>
+                  <option value="Mobile App Development">Mobile App Development</option>
+                </select>
+              </div>
+              <div class="col-6 col-md-3">
+                <select id="internshipWorkModeFilter" class="form-select">
+                  <option value="">All Work Modes</option>
+                  <option value="Remote">Remote</option>
+                  <option value="Hybrid">Hybrid</option>
+                  <option value="On-site">On-site</option>
+                </select>
+              </div>
+              <div class="col-12 col-md-2">
+                <select id="internshipStatusFilter" class="form-select">
+                  <option value="">All Statuses</option>
+                  <option value="true">Active Only</option>
+                  <option value="false">Inactive / Expired</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Internships Table -->
+          <div class="card-custom-body p-0">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0" id="internshipsTable">
+                <thead class="table-light">
+                  <tr>
+                    <th style="width: 50px;">ID</th>
+                    <th>Role & Company</th>
+                    <th>Domain</th>
+                    <th>Mode & Location</th>
+                    <th>Stipend & Duration</th>
+                    <th>Skills Required</th>
+                    <th>Status</th>
+                    <th class="text-end" style="width: 130px;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="internshipsTableBody">
+                  <tr>
+                    <td colspan="8" class="text-center py-4 text-muted">
+                      <div class="spinner-border spinner-border-sm text-primary me-2"></div>
+                      Loading internship postings...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Pagination Footer -->
+          <div class="card-footer bg-white border-top d-flex align-items-center justify-content-between p-3">
+            <span class="text-muted small" id="internshipsPaginationInfo">Showing 0 of 0</span>
+            <ul class="pagination pagination-sm mb-0" id="internshipsPagination"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===============================================================
+           SECTION 3: STUDENT ACCOUNTS MANAGEMENT
+           =============================================================== -->
+      <div id="section-students" class="admin-section d-none">
+        <div class="card-custom">
+          <div class="card-custom-header flex-wrap gap-2">
+            <div>
+              <h5 class="mb-0 fw-bold">Registered Student Directory</h5>
+              <span class="text-muted small">Manage student accounts, review verified competencies, and toggle access</span>
+            </div>
+          </div>
+
+          <!-- Filter & Search Controls -->
+          <div class="p-3 bg-light border-bottom">
+            <div class="row g-2">
+              <div class="col-12 col-md-6">
+                <div class="input-group">
+                  <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
+                  <input type="text" id="studentSearchInput" class="form-control" placeholder="Search by name, email, college, or department...">
+                </div>
+              </div>
+              <div class="col-12 col-md-3">
+                <select id="studentStatusFilter" class="form-select">
+                  <option value="">All Accounts</option>
+                  <option value="true">Active Accounts</option>
+                  <option value="false">Deactivated Accounts</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Students Table -->
+          <div class="card-custom-body p-0">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0" id="studentsTable">
+                <thead class="table-light">
+                  <tr>
+                    <th style="width: 50px;">ID</th>
+                    <th>Student Name & Email</th>
+                    <th>College & Department</th>
+                    <th>Verified Skills</th>
+                    <th>Resume</th>
+                    <th>Roadmap Progress</th>
+                    <th>Account Status</th>
+                    <th class="text-end" style="width: 140px;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="studentsTableBody">
+                  <tr>
+                    <td colspan="8" class="text-center py-4 text-muted">
+                      <div class="spinner-border spinner-border-sm text-primary me-2"></div>
+                      Loading student records...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Pagination Footer -->
+          <div class="card-footer bg-white border-top d-flex align-items-center justify-content-between p-3">
+            <span class="text-muted small" id="studentsPaginationInfo">Showing 0 of 0</span>
+            <ul class="pagination pagination-sm mb-0" id="studentsPagination"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===============================================================
+           SECTION 4: TECHNICAL SKILLS CATALOG
+           =============================================================== -->
+      <div id="section-skills" class="admin-section d-none">
+        <div class="card-custom">
+          <div class="card-custom-header flex-wrap gap-2">
+            <div>
+              <h5 class="mb-0 fw-bold">Technical Skills Catalog & Ontology</h5>
+              <span class="text-muted small">Standardized skills taxonomy leveraged by NLP resume parser and TF-IDF recommender</span>
+            </div>
+            <button class="btn btn-sm btn-primary-custom" onclick="openAddSkillModal()">
+              <i class="bi bi-plus-circle me-1"></i> Add New Skill
+            </button>
+          </div>
+
+          <!-- Filter & Search Controls -->
+          <div class="p-3 bg-light border-bottom">
+            <div class="row g-2">
+              <div class="col-12 col-md-6">
+                <div class="input-group">
+                  <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
+                  <input type="text" id="skillSearchInput" class="form-control" placeholder="Search skill by name or alias...">
+                </div>
+              </div>
+              <div class="col-12 col-md-4">
+                <select id="skillCategoryFilter" class="form-select">
+                  <option value="">All Categories</option>
+                  <option value="Programming Languages">Programming Languages</option>
+                  <option value="Web Development">Web Development</option>
+                  <option value="Frameworks">Frameworks</option>
+                  <option value="Databases">Databases</option>
+                  <option value="Machine Learning">Machine Learning</option>
+                  <option value="Cloud Computing">Cloud Computing</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Skills Table -->
+          <div class="card-custom-body p-0">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0" id="skillsTable">
+                <thead class="table-light">
+                  <tr>
+                    <th style="width: 50px;">ID</th>
+                    <th>Skill Name</th>
+                    <th>Category</th>
+                    <th>Students Possessing</th>
+                    <th>Internship Demand</th>
+                    <th>Aliases & Variants</th>
+                    <th class="text-end" style="width: 120px;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="skillsTableBody">
+                  <tr>
+                    <td colspan="7" class="text-center py-4 text-muted">
+                      <div class="spinner-border spinner-border-sm text-primary me-2"></div>
+                      Loading technical skills...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Pagination Footer -->
+          <div class="card-footer bg-white border-top d-flex align-items-center justify-content-between p-3">
+            <span class="text-muted small" id="skillsPaginationInfo">Showing 0 of 0</span>
+            <ul class="pagination pagination-sm mb-0" id="skillsPagination"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===============================================================
+           SECTION 5: PLATFORM ACTIVITY LOG
+           =============================================================== -->
+      <div id="section-activity" class="admin-section d-none">
+        <div class="card-custom">
+          <div class="card-custom-header">
+            <div>
+              <h5 class="mb-0 fw-bold">Live Platform Activity Log</h5>
+              <span class="text-muted small">Real-time audit stream of student registrations, internship postings, and ML operations</span>
+            </div>
+            <button class="btn btn-sm btn-outline-secondary" onclick="loadPlatformActivity()">
+              <i class="bi bi-arrow-clockwise me-1"></i> Refresh
+            </button>
+          </div>
+
+          <div class="card-custom-body p-4">
+            <div class="activity-timeline" id="activityTimeline">
+              <div class="text-center py-4 text-muted">
+                <div class="spinner-border spinner-border-sm text-primary me-2"></div>
+                Loading recent platform activities...
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===============================================================
+           SECTION 6: ANNOUNCEMENTS MANAGEMENT (Phase 13)
+           =============================================================== -->
+      <div id="section-announcements" class="admin-section d-none">
+        <div class="card-custom">
+          <div class="card-custom-header">
+            <div>
+              <h5 class="mb-0 fw-bold">Broadcast Announcements</h5>
+              <span class="text-muted small">Create, edit, and publish platform announcements to all active student accounts</span>
+            </div>
+            <button class="btn btn-sm btn-primary-custom" onclick="openNewAnnouncementModal()">
+              <i class="bi bi-plus-lg me-1"></i> New Announcement
+            </button>
+          </div>
+
+          <div class="card-custom-body p-0">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0" id="announcementsTable">
+                <thead class="table-light">
+                  <tr>
+                    <th style="width: 50px;">ID</th>
+                    <th>Title & Content Preview</th>
+                    <th>Priority</th>
+                    <th>Author</th>
+                    <th>Status</th>
+                    <th>Published Date</th>
+                    <th class="text-end" style="width: 170px;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="announcementsTableBody">
+                  <tr>
+                    <td colspan="7" class="text-center py-4 text-muted">
+                      <div class="spinner-border spinner-border-sm text-primary me-2"></div>
+                      Loading announcements...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 1: ADD / EDIT INTERNSHIP
+       ===================================================================== -->
+  <div class="modal fade" id="internshipModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" id="internshipModalTitle">Add New Internship Opportunity</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="internshipForm">
+            <input type="hidden" id="internshipFormId">
+            <div class="row g-3">
+              <div class="col-md-8">
+                <label class="form-label fw-semibold">Internship Role Title <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="formInternshipTitle" placeholder="e.g. Machine Learning Engineering Intern" required>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Company / Organization <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="formInternshipCompany" placeholder="e.g. DeepVision AI Lab" required>
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Technical Domain <span class="text-danger">*</span></label>
+                <select class="form-select" id="formInternshipDomain" required>
+                  <option value="Machine Learning">Machine Learning</option>
+                  <option value="Data Science">Data Science</option>
+                  <option value="Web Development">Web Development</option>
+                  <option value="Cloud Computing">Cloud Computing</option>
+                  <option value="Cybersecurity">Cybersecurity</option>
+                  <option value="Mobile App Development">Mobile App Development</option>
+                  <option value="Software Engineering">Software Engineering</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Work Mode</label>
+                <select class="form-select" id="formInternshipWorkMode">
+                  <option value="Remote">Remote</option>
+                  <option value="Hybrid">Hybrid</option>
+                  <option value="On-site">On-site</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Location</label>
+                <input type="text" class="form-control" id="formInternshipLocation" placeholder="e.g. Bangalore, India or Remote">
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Monthly Stipend</label>
+                <input type="text" class="form-control" id="formInternshipStipend" placeholder="e.g. $1,200/month or ₹35,000/mo">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Duration</label>
+                <input type="text" class="form-control" id="formInternshipDuration" placeholder="e.g. 6 Months, Full-time">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Application Deadline</label>
+                <input type="date" class="form-control" id="formInternshipDeadline">
+              </div>
+
+              <div class="col-12">
+                <label class="form-label fw-semibold">Mandatory / Required Skills <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="formInternshipRequiredSkills" placeholder="Comma-separated: Python, Scikit-Learn, Pandas, NumPy, SQL" required>
+                <div class="form-text">These technical skills are strictly evaluated in TF-IDF recommendation & skill gap matching.</div>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label fw-semibold">Preferred / Nice-to-Have Skills</label>
+                <input type="text" class="form-control" id="formInternshipPreferredSkills" placeholder="Comma-separated: Docker, PyTorch, Git, Flask">
+                <div class="form-text">Contributes bonus weighting in the cosine similarity match score.</div>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label fw-semibold">Application Link / URL</label>
+                <input type="url" class="form-control" id="formInternshipUrl" placeholder="https://careers.example.com/apply/ml-intern">
+              </div>
+
+              <div class="col-12">
+                <label class="form-label fw-semibold">Full Job Description <span class="text-danger">*</span></label>
+                <textarea class="form-control" id="formInternshipDescription" rows="4" placeholder="Detailed responsibilities, team mission, and project focus..." required></textarea>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Eligibility Criteria</label>
+                <textarea class="form-control" id="formInternshipEligibility" rows="2" placeholder="e.g. Final or pre-final year students pursuing B.Tech/M.Tech..."></textarea>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Education Requirements</label>
+                <textarea class="form-control" id="formInternshipEducation" rows="2" placeholder="e.g. Computer Science, AI & DS, or related technical disciplines"></textarea>
+              </div>
+
+              <div class="col-12">
+                <div class="form-check form-switch mt-2">
+                  <input class="form-check-input" type="checkbox" id="formInternshipIsActive" checked>
+                  <label class="form-check-label fw-semibold" for="formInternshipIsActive">Listing is Active & Visible to Students</label>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary-custom" id="btnSaveInternship" onclick="submitInternshipForm()">
+            Save Internship
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: DELETE CONFIRMATION
+       ===================================================================== -->
+  <div class="modal fade" id="deleteConfirmModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fw-bold text-danger">Confirm Deletion</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body py-3">
+          <p class="mb-0" id="deleteConfirmMessage">Are you sure you want to permanently delete this item?</p>
+        </div>
+        <div class="modal-footer border-0 pt-0">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-danger" id="btnConfirmDelete">Delete Permanently</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 3: STUDENT PROFILE DETAIL INSPECTION
+       ===================================================================== -->
+  <div class="modal fade" id="studentDetailModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" id="studentDetailModalTitle">Student Profile Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4" id="studentDetailModalBody">
+          <!-- Populated dynamically via JS -->
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 4: ADD / EDIT SKILL
+       ===================================================================== -->
+  <div class="modal fade" id="skillModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" id="skillModalTitle">Add Technical Skill</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="skillForm">
+            <input type="hidden" id="skillFormId">
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Skill Name <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="formSkillName" placeholder="e.g. Scikit-Learn or PyTorch" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Category <span class="text-danger">*</span></label>
+              <select class="form-select" id="formSkillCategory" required>
+                <option value="Programming Languages">Programming Languages</option>
+                <option value="Web Development">Web Development</option>
+                <option value="Frameworks">Frameworks</option>
+                <option value="Databases">Databases</option>
+                <option value="Machine Learning">Machine Learning</option>
+                <option value="Cloud Computing">Cloud Computing</option>
+                <option value="General Technical">General Technical</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Aliases & Variations</label>
+              <input type="text" class="form-control" id="formSkillAliases" placeholder="Comma-separated: sklearn, scikit, scikitlearn">
+              <div class="form-text">Used by NLP token matching in resume parser.</div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary-custom" onclick="submitSkillForm()">Save Skill</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 5: ADD / EDIT ANNOUNCEMENT (Phase 13)
+       ===================================================================== -->
+  <div class="modal fade" id="announcementModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg" style="border-radius: var(--card-radius);">
+        <div class="modal-header border-bottom">
+          <h5 class="modal-title fw-bold" id="announcementModalTitle">
+            <i class="bi bi-megaphone-fill text-primary me-2"></i>New Broadcast Announcement
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="announcementForm">
+            <input type="hidden" id="announcementFormId">
+            <div class="mb-3">
+              <label class="form-label small fw-bold">Announcement Title <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="formAnnTitle" placeholder="e.g. Summer Internship Application Drive 2027" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-bold">Priority Level <span class="text-danger">*</span></label>
+              <select class="form-select" id="formAnnPriority" required>
+                <option value="Normal" selected>Normal</option>
+                <option value="High">High</option>
+                <option value="Urgent">Urgent</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-bold">Message Content <span class="text-danger">*</span></label>
+              <textarea class="form-control" id="formAnnContent" rows="4" placeholder="Write announcement details for students..." required></textarea>
+            </div>
+            <div class="form-check form-switch mb-3" id="groupBroadcastNow">
+              <input class="form-check-input" type="checkbox" id="formAnnBroadcastNow" checked>
+              <label class="form-check-label small fw-semibold" for="formAnnBroadcastNow">
+                Broadcast immediately to all active students (In-App & Email)
+              </label>
+            </div>
+            <div class="form-check form-switch mb-3 d-none" id="groupAnnActive">
+              <input class="form-check-input" type="checkbox" id="formAnnActive" checked>
+              <label class="form-check-label small fw-semibold" for="formAnnActive">Active Status</label>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer border-top">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary-custom btn-sm" id="btnSaveAnnouncement" onclick="submitAnnouncementForm()">
+            <i class="bi bi-send me-1"></i> Save & Publish
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

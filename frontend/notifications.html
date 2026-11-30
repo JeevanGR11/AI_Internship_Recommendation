@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InternAI - Smart Notification Center & Alerts</title>
+
+  <!-- Google Fonts & Bootstrap Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Core Design System CSS -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .notif-filter-pill {
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.35rem 0.9rem;
+      transition: all 0.2s ease;
+    }
+    .notif-filter-pill.active {
+      background-color: var(--primary-color) !important;
+      color: #ffffff !important;
+      border-color: var(--primary-color) !important;
+      box-shadow: 0 2px 8px rgba(29, 78, 216, 0.25);
+    }
+    .unread-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--primary-color);
+      display: inline-block;
+      margin-right: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       Sidebar Navigation
+       ===================================================================== -->
+  <aside class="sidebar" id="sidebar">
+    <a href="dashboard.html" class="sidebar-brand">
+      <div class="brand-icon">
+        <i class="bi bi-cpu-fill"></i>
+      </div>
+      <div class="d-flex flex-column">
+        <div class="brand-text">Intern<span>AI</span></div>
+      </div>
+      <span class="brand-badge ms-auto">ML v1.0</span>
+    </a>
+
+    <div class="sidebar-nav-container">
+      <div class="nav-category">Main Menu</div>
+      <a href="dashboard.html" class="nav-link-custom">
+        <i class="bi bi-grid-1x2-fill"></i>
+        <span>Dashboard</span>
+      </a>
+      <a href="profile.html" class="nav-link-custom">
+        <i class="bi bi-person-badge"></i>
+        <span>My Profile</span>
+      </a>
+      <a href="resume-analyzer.html" class="nav-link-custom">
+        <i class="bi bi-file-earmark-code"></i>
+        <span>Resume Analyzer</span>
+      </a>
+
+      <div class="nav-category">Intelligence & ML</div>
+      <a href="recommendations.html" class="nav-link-custom">
+        <i class="bi bi-stars"></i>
+        <span>Recommendations</span>
+      </a>
+      <a href="skill-gap.html" class="nav-link-custom">
+        <i class="bi bi-pie-chart"></i>
+        <span>Skill Gap Analysis</span>
+      </a>
+      <a href="roadmap.html" class="nav-link-custom">
+        <i class="bi bi-signpost-split"></i>
+        <span>Learning Roadmap</span>
+      </a>
+      <a href="career-assistant.html" class="nav-link-custom">
+        <i class="bi bi-chat-dots"></i>
+        <span>AI Career Assistant</span>
+      </a>
+      <a href="analytics.html" class="nav-link-custom">
+        <i class="bi bi-bar-chart-line"></i>
+        <span>Analytics & Reports</span>
+      </a>
+      <a href="applications.html" class="nav-link-custom">
+        <i class="bi bi-send-check"></i>
+        <span>Applications Tracker</span>
+      </a>
+      <a href="notifications.html" class="nav-link-custom active">
+        <i class="bi bi-bell-fill"></i>
+        <span>Notifications</span>
+      </a>
+      <a href="progress.html" class="nav-link-custom">
+        <i class="bi bi-graph-up-arrow"></i>
+        <span>My Progress</span>
+      </a>
+      <a href="internships.html" class="nav-link-custom">
+        <i class="bi bi-briefcase"></i>
+        <span>Browse Internships</span>
+      </a>
+
+      <div class="nav-category">Management</div>
+      <a href="admin.html" class="nav-link-custom">
+        <i class="bi bi-shield-lock"></i>
+        <span>Admin Portal</span>
+      </a>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="user-mini-card">
+        <div class="user-mini-avatar" id="sidebarUserInitials">AJ</div>
+        <div class="d-flex flex-column flex-grow-1 overflow-hidden">
+          <span class="fw-bold small text-truncate" id="sidebarUserName">Alex Johnson</span>
+          <span class="text-muted" style="font-size: 0.75rem;" id="sidebarUserDomain">ML & Data Science</span>
+        </div>
+        <a href="login.html" id="logoutSidebarBtn" class="text-muted text-decoration-none" title="Logout">
+          <i class="bi bi-box-arrow-right fs-5"></i>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       Main Layout Shell
+       ===================================================================== -->
+  <div class="main-wrapper">
+    <header class="top-navbar">
+      <div class="d-flex align-items-center gap-3">
+        <button class="btn btn-light d-lg-none p-2 border" id="sidebarToggle" type="button">
+          <i class="bi bi-list fs-5"></i>
+        </button>
+        <div>
+          <h5 class="mb-0 fw-bold">Smart Notification Center</h5>
+          <span class="text-muted small">Application updates, interview countdowns, deadlines, and learning alerts</span>
+        </div>
+      </div>
+      <div class="top-nav-actions">
+        <button class="btn btn-sm btn-outline-custom" id="markAllReadHeaderBtn">
+          <i class="bi bi-check2-all me-1"></i> Mark All as Read
+        </button>
+        <button class="btn btn-sm btn-outline-custom" data-bs-toggle="modal" data-bs-target="#preferencesModal">
+          <i class="bi bi-gear me-1"></i> Settings
+        </button>
+        <a href="dashboard.html" class="btn btn-sm btn-outline-custom"><i class="bi bi-arrow-left me-1"></i> Dashboard</a>
+      </div>
+    </header>
+
+    <main class="page-container">
+
+      <!-- Toast Alert Notification Area -->
+      <div id="notifAlert" class="alert d-none py-2 px-3 rounded-3 small mb-3" role="alert"></div>
+
+      <!-- Hero Header Banner -->
+      <div class="card-custom mb-4" style="background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 60%, #3b82f6 100%); color: #ffffff;">
+        <div class="card-custom-body p-4">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <div>
+              <span class="badge bg-white text-primary px-3 py-1 mb-2 fw-bold" style="border-radius: 9999px;">
+                <i class="bi bi-bell-fill me-1"></i> Phase 13 Smart Alert Engine Active
+              </span>
+              <h3 class="fw-bold mb-1" id="bannerGreeting">Student Intelligence Notifications</h3>
+              <p class="mb-0 text-white-50 small">
+                Automated reminders for application milestones, 24h/1h interview rounds, expiring deadlines, and personalized roadmap modules.
+              </p>
+            </div>
+            <div class="d-flex gap-3 text-center">
+              <div class="p-3 bg-white bg-opacity-10 rounded-3 border border-white border-opacity-25">
+                <div class="h3 fw-bold mb-0 text-white" id="statTotalNotifications">0</div>
+                <div class="text-white-50 small">Total Alerts</div>
+              </div>
+              <div class="p-3 bg-white bg-opacity-10 rounded-3 border border-white border-opacity-25">
+                <div class="h3 fw-bold mb-0 text-warning" id="statUnreadCount">0</div>
+                <div class="text-white-50 small">Unread</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Metrics Summary -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+          <div class="app-metric-card h-100">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <span class="text-muted small fw-semibold">Applications</span>
+              <span class="badge bg-primary bg-opacity-10 text-primary"><i class="bi bi-send-check"></i></span>
+            </div>
+            <h4 class="fw-bold mb-0 text-primary" id="metricAppNotifs">0</h4>
+            <span class="text-muted" style="font-size: 0.72rem;">Status & stage updates</span>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="app-metric-card h-100">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <span class="text-muted small fw-semibold">Interviews</span>
+              <span class="badge bg-warning bg-opacity-10 text-warning"><i class="bi bi-clock-history"></i></span>
+            </div>
+            <h4 class="fw-bold mb-0 text-warning" id="metricInterviewNotifs">0</h4>
+            <span class="text-muted" style="font-size: 0.72rem;">Upcoming meeting alerts</span>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="app-metric-card h-100">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <span class="text-muted small fw-semibold">Deadlines</span>
+              <span class="badge bg-danger bg-opacity-10 text-danger"><i class="bi bi-calendar-x"></i></span>
+            </div>
+            <h4 class="fw-bold mb-0 text-danger" id="metricDeadlineNotifs">0</h4>
+            <span class="text-muted" style="font-size: 0.72rem;">Expiring listings</span>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="app-metric-card h-100">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <span class="text-muted small fw-semibold">Roadmaps</span>
+              <span class="badge bg-purple bg-opacity-10 text-purple" style="color: #7c3aed;"><i class="bi bi-signpost-split"></i></span>
+            </div>
+            <h4 class="fw-bold mb-0" style="color: #7c3aed;" id="metricRoadmapNotifs">0</h4>
+            <span class="text-muted" style="font-size: 0.72rem;">Learning milestones</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Notifications Card -->
+      <div class="card-custom">
+        <!-- Filter Toolbar -->
+        <div class="card-custom-header d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+          <div class="d-flex flex-wrap gap-1" id="filterPillsContainer">
+            <button class="btn btn-sm btn-outline-secondary notif-filter-pill active" data-type="all">All Alerts</button>
+            <button class="btn btn-sm btn-outline-secondary notif-filter-pill" data-type="unread">Unread Only</button>
+            <button class="btn btn-sm btn-outline-secondary notif-filter-pill" data-type="applications">Applications</button>
+            <button class="btn btn-sm btn-outline-secondary notif-filter-pill" data-type="interviews">Interviews</button>
+            <button class="btn btn-sm btn-outline-secondary notif-filter-pill" data-type="deadlines">Deadlines</button>
+            <button class="btn btn-sm btn-outline-secondary notif-filter-pill" data-type="roadmap">Roadmap</button>
+            <button class="btn btn-sm btn-outline-secondary notif-filter-pill" data-type="announcements">Announcements</button>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <button class="btn btn-sm btn-outline-custom" id="triggerScanBtn" title="Run manual reminder scan">
+              <i class="bi bi-arrow-repeat me-1"></i> Scan Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Notification Feed Body -->
+        <div class="card-custom-body p-3">
+          <div id="notificationsLoadingSpinner" class="text-center py-5">
+            <div class="spinner-border text-primary" role="status"></div>
+            <div class="text-muted small mt-2">Loading notification feed...</div>
+          </div>
+
+          <!-- Empty State -->
+          <div id="emptyNotificationsState" class="text-center py-5 d-none">
+            <i class="bi bi-bell-slash text-muted" style="font-size: 3rem;"></i>
+            <h5 class="fw-bold mt-3 mb-1">No notifications found</h5>
+            <p class="text-muted small mb-3">You're all caught up! New reminders and application milestones will appear here.</p>
+          </div>
+
+          <!-- List Container -->
+          <div id="notificationsListContainer" class="d-none">
+            <!-- Injected via JavaScript -->
+          </div>
+        </div>
+
+        <!-- Footer Pagination -->
+        <div class="card-custom-footer d-flex align-items-center justify-content-between p-3 border-top">
+          <span class="text-muted small" id="paginationInfo">Showing 0 notifications</span>
+          <div class="btn-group btn-group-sm" id="paginationControls">
+            <button class="btn btn-outline-secondary" id="prevPageBtn" disabled><i class="bi bi-chevron-left"></i> Previous</button>
+            <button class="btn btn-outline-secondary" id="nextPageBtn" disabled>Next <i class="bi bi-chevron-right"></i></button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- =====================================================================
+       Modals
+       ===================================================================== -->
+
+  <!-- Modal: Notification & Email Preferences -->
+  <div class="modal fade" id="preferencesModal" tabindex="-1" aria-labelledby="preferencesModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg" style="border-radius: var(--card-radius);">
+        <div class="modal-header border-bottom">
+          <h5 class="modal-title fw-bold" id="preferencesModalLabel">
+            <i class="bi bi-sliders text-primary me-2"></i>Notification & Channel Settings
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="preferencesForm">
+            
+            <!-- Delivery Channels -->
+            <h6 class="fw-bold small text-muted text-uppercase mb-3">Delivery Channels</h6>
+            
+            <div class="form-check form-switch mb-3">
+              <input class="form-check-input" type="checkbox" id="prefInApp" checked>
+              <label class="form-check-label fw-semibold small" for="prefInApp">In-App Alerts</label>
+              <div class="text-muted" style="font-size: 0.75rem;">Show notifications in dashboard header bell and notification center.</div>
+            </div>
+
+            <div class="form-check form-switch mb-3">
+              <input class="form-check-input" type="checkbox" id="prefEmail" checked>
+              <label class="form-check-label fw-semibold small" for="prefEmail">Transactional Emails</label>
+              <div class="text-muted" style="font-size: 0.75rem;">Dispatch email alerts for interview invitations and status changes.</div>
+            </div>
+
+            <!-- Mail Configuration Status Callout -->
+            <div id="smtpStatusCallout" class="p-3 bg-light rounded-3 mb-3 border small">
+              <div class="d-flex align-items-center gap-2 mb-1">
+                <i class="bi bi-envelope-check text-primary"></i>
+                <span class="fw-bold" id="smtpStatusTitle">Mail Server Status</span>
+              </div>
+              <div class="text-muted" id="smtpStatusDesc">Checking SMTP configuration...</div>
+            </div>
+
+            <!-- Specific Alert Categories -->
+            <h6 class="fw-bold small text-muted text-uppercase mb-3 pt-2 border-top">Alert Categories</h6>
+
+            <div class="form-check mb-2">
+              <input class="form-check-input" type="checkbox" id="prefInterviews" checked>
+              <label class="form-check-label small" for="prefInterviews">
+                <strong>Interview Reminders</strong> (24 hours and 1 hour before scheduled rounds)
+              </label>
+            </div>
+
+            <div class="form-check mb-2">
+              <input class="form-check-input" type="checkbox" id="prefDeadlines" checked>
+              <label class="form-check-label small" for="prefDeadlines">
+                <strong>Application Deadline Reminders</strong> (7, 3, and 1 day before closing)
+              </label>
+            </div>
+
+            <div class="form-check mb-2">
+              <input class="form-check-input" type="checkbox" id="prefRoadmap" checked>
+              <label class="form-check-label small" for="prefRoadmap">
+                <strong>Learning Roadmap Milestones</strong> (Module completions & pending tasks)
+              </label>
+            </div>
+
+            <div class="form-check mb-3">
+              <input class="form-check-input" type="checkbox" id="prefRecommendations" checked>
+              <label class="form-check-label small" for="prefRecommendations">
+                <strong>Internship Recommendations</strong> (High-match alerts)
+              </label>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2 pt-3 border-top">
+              <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+              <button type="submit" class="btn btn-primary-custom btn-sm" id="savePreferencesBtn">
+                <i class="bi bi-check2 me-1"></i> Save Preferences
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/notifications.js"></script>
+</body>
+</html>
